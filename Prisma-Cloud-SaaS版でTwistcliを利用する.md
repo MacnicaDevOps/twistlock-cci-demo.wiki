@@ -1,6 +1,6 @@
 Twistcliの取得はこんな感じ
 
-<pre> curl -k -u $tl_user:$tl_pass --output twistcli https://asia-northeast1.cloud.twistlock.com/anz-3051008/api/v1/util/twistcli </pre>
+<pre> curl -k -u $tl_user:$tl_pass --output twistcli https://asia-northeast1.cloud.twistlock.com/anz-xxxx/api/v1/util/twistcli </pre>
 
 
 Twistcliでのパラメーターの指定はこんな感じ
