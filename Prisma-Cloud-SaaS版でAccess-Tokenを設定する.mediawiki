@@ -1,0 +1,20 @@
+SaaS版では原則Access Keyを使ってAPIにアクセスする
+
+https://docs.paloaltonetworks.com/prisma/prisma-cloud/prisma-cloud-admin-compute/access_control/access_keys.html
+
+上記に記載の通り、PrismaCloudのSettingsからAccess Keyに入り、新規のアクセスキーを追加する。
+
+追加したキーのシークレットキーはあとから見れなくなるので、保存しておく。
+
+次にPrismaCloud Compute EditionのManage＞Authenticationから作成済みのAccessKeyを選択し、ComputeRoleを割り当てる。
+
+これが完了したら、APIが実行できるようになる。
+
+なお、APIでアクセスするURLは、Manage＞Systeｍ＞Doenloads画面の一番下から確認する
+
+実際のAPIは、以下のように書く
+
+ $ curl -k -u "<アクセスキーID>:＜シークレットキー＞" -H 'Content-Type: application/json' -X GET ＜APIのURL＞/api/v1/stats/workload | jq
+なお、Prisma Cloud Compute EditionのAPIリファレンスは、以下の通り：
+
+https://cdn.twistlock.com/docs/api/twistlock_api.html
